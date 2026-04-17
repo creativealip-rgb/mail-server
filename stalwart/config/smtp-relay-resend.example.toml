@@ -1,0 +1,27 @@
+# Example Stalwart outbound relay config for Resend
+#
+# Do not blindly replace your active config with this file.
+# Merge these blocks into the active Stalwart config.toml and then restart the mail server.
+#
+# Resend SMTP settings from docs:
+# host: smtp.resend.com
+# username: resend
+# password: YOUR_API_KEY
+# STARTTLS port: 2587 (recommended on this VPS; 587 timed out)
+# SMTPS port: 2465
+
+[queue.strategy]
+# Force outbound delivery through Resend instead of direct MX delivery.
+route = "'relay-out'"
+
+[queue.route."relay-out"]
+type = "relay"
+address = "smtp.resend.com"
+port = 2587
+protocol = "smtp"
+auth.username = "resend"
+auth.secret = "YOUR_RESEND_API_KEY"
+
+[queue.route."relay-out".tls]
+implicit = false
+allow-invalid-certs = false

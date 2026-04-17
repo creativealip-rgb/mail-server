@@ -1,0 +1,474 @@
+:root {
+  color-scheme: light;
+
+  --main-color: #1f1f1f;
+  --main-bg-color: #eef3fb;
+  --main-bg-image:
+    radial-gradient(circle at top left, rgba(173, 208, 255, 0.45), transparent 32%),
+    radial-gradient(circle at top right, rgba(196, 181, 253, 0.25), transparent 22%),
+    linear-gradient(180deg, #f7faff 0%, #eef3fb 44%, #e9f0fb 100%);
+  --main-bg-size: cover;
+  --main-bg-repeat: no-repeat;
+  --main-font-size: 14px;
+  --link-color: #0b57d0;
+  --border-color: #dde5f0;
+  --border-radius: 18px;
+  --hr-color: #edf2f7;
+
+  --panel-bg-clr: rgba(255, 255, 255, 0.86);
+
+  --loading-color: #1f1f1f;
+  --loading-text-shadow: none;
+
+  --login-color: #202124;
+  --login-bg-color: rgba(255, 255, 255, 0.84);
+  --login-box-shadow: 0 24px 90px rgba(24, 39, 75, 0.18);
+  --login-border: 1px solid rgba(223, 229, 240, 0.92);
+  --login-border-radius: 28px;
+
+  --dropdown-menu-color: #1f2937;
+  --dropdown-menu-bg-color: #ffffff;
+  --dropdown-menu-hover-bg-color: #eef4ff;
+  --dropdown-menu-hover-color: #0b57d0;
+  --dropdown-menu-border-clr: rgba(15, 23, 42, 0.08);
+
+  --folders-color: #526172;
+  --folders-disabled-color: #8b98a7;
+  --folders-selected-color: #0f172a;
+  --folders-selected-bg-color: #dbe8ff;
+  --folders-focused-color: #0f172a;
+  --folders-focused-bg-color: #dbe8ff;
+  --folders-hover-color: #0f172a;
+  --folders-hover-bg-color: #f2f6fb;
+  --folders-drop-color: #0f172a;
+  --folders-drop-bg-color: #dbe8ff;
+  --unread-count-color: #ffffff;
+  --unread-count-bg-color: #0b57d0;
+
+  --settings-menu-color: #425466;
+  --settings-menu-selected-color: #0f172a;
+  --settings-menu-selected-bg-color: #dbe8ff;
+  --settings-menu-hover-color: #0f172a;
+  --settings-menu-hover-bg-color: #f2f6fb;
+
+  --message-list-toolbar-bg-color: transparent;
+  --message-header-bg-clr: #ffffff;
+
+  --dialog-clr: #1f2937;
+  --dialog-bg-clr: #ffffff;
+  --dialog-border-clr: rgba(15, 23, 42, 0.08);
+  --dialog-border-radius: 24px;
+
+  --btn-clr: #334155;
+  --btn-bg-clr: #ffffff;
+  --btn-border-clr: #d9e2ec;
+  --btn-border-radius: 16px;
+  --btn-success-bg-clr: #0b57d0;
+  --btn-danger-bg-clr: #dc2626;
+
+  --input-clr: #202124;
+  --input-bg-clr: rgba(255, 255, 255, 0.98);
+  --input-border-clr: #d9e2ec;
+  --input-border-radius: 16px;
+  --input-focus-border-clr: #0b57d0;
+
+  --tr-hover-bg-clr: #f8fbff;
+  --tr-odd-bg-clr: #ffffff;
+  --tab-active-bg-clr: #ffffff;
+  --tab-hover-border-clr: #eef2f7;
+
+  --smDialogShrink: 20px;
+  --smMainShadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+#V-Login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+#V-Login .descWrapper {
+  width: min(460px, calc(100vw - 40px));
+  margin: 0 auto 18px;
+  padding: 10px 0 0 74px;
+  min-height: 58px;
+  background: url('/brand/logo.svg') left 4px top / 52px 52px no-repeat;
+  color: #202124;
+  font-size: 34px;
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-shadow: none;
+}
+
+#V-Login form {
+  width: min(460px, calc(100vw - 40px));
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(223, 229, 240, 0.96);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.14);
+}
+
+#V-Login .controls {
+  margin-bottom: 14px;
+}
+
+#V-Login .controls .fontastic {
+  color: #6b7280;
+}
+
+#V-Login input.input-block-level {
+  height: 54px;
+  padding: 0 16px 0 46px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #dce5ef;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+  color: #202124;
+}
+
+#V-Login input.input-block-level:focus {
+  border-color: #0b57d0;
+  box-shadow: 0 0 0 4px rgba(11, 87, 208, 0.12);
+}
+
+#V-Login .e-checkbox,
+#V-Login .language-buttons,
+#V-Login .forgot-pass {
+  color: #5f6368;
+}
+
+#V-Login .buttonLogin {
+  width: 100%;
+  height: 52px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0b57d0 0%, #2563eb 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.24);
+}
+
+#V-Login .buttonLogin:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.28);
+}
+
+#V-Login .alert {
+  margin: 0 auto 14px;
+  border-radius: 16px;
+}
+
+.b-folders {
+  background: #f8fafd;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-right: 1px solid rgba(221, 229, 240, 0.9);
+  box-shadow: none;
+}
+
+#rl-content {
+  padding: 10px;
+  gap: 12px;
+}
+
+#rl-left {
+  width: 256px !important;
+  min-width: 256px !important;
+}
+
+#rl-right {
+  min-width: 0;
+}
+
+#V-MailFolderList .b-toolbar,
+#V-MailFolderList .b-content,
+#V-MailFolderList .b-footer {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.buttonCompose {
+  height: 56px !important;
+  min-width: 148px;
+  padding: 0 22px !important;
+  border-radius: 18px !important;
+  background: #c2e7ff !important;
+  color: #001d35 !important;
+  border: none !important;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.18), 0 1px 3px 1px rgba(60, 64, 67, 0.08) !important;
+}
+
+.buttonCompose:hover {
+  background: #b3e1ff !important;
+}
+
+.buttonCompose .icon-paper-plane,
+.buttonCompose .buttonComposeText {
+  color: #001d35 !important;
+  font-weight: 600;
+}
+
+.b-folders .selectable {
+  border-radius: 0 18px 18px 0;
+  margin: 1px 0;
+  padding: 0 16px 0 18px;
+  min-height: 34px;
+  font-weight: 500;
+}
+
+.b-folders .selectable.selected {
+  background: #d3e3fd !important;
+  color: #041e49 !important;
+  font-weight: 700;
+}
+
+.b-folders .selectable:hover {
+  background: #eef4ff;
+}
+
+.b-folders .e-checkbox {
+  margin: 14px 16px;
+  color: #5f6368;
+}
+
+#V-SystemDropDown > .btn-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 64px;
+  padding: 0 18px;
+  margin-bottom: 10px;
+  background: #f8fafd;
+  border: 1px solid #e5eaf1;
+  border-radius: 22px;
+}
+
+#V-MailMessageList.focused > .btn-toolbar,
+.messageView > .top-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 10px 14px;
+  background: #ffffff !important;
+  border: 1px solid #e7edf5;
+  border-radius: 18px 18px 0 0;
+}
+
+.thm-message-list-top-toolbar,
+.thm-message-list-bottom-toolbar {
+  background: #ffffff !important;
+}
+
+.messageList,
+.messageView {
+  background: #ffffff;
+  border: 1px solid #e7edf5;
+  border-radius: 18px;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.messageList {
+  border-right: 1px solid #e5eaf1;
+}
+
+.messageView {
+  border-left: 1px solid #e5eaf1;
+}
+
+.messageList .top-toolbar,
+.messageView .top-toolbar,
+.thm-message-list-top-toolbar,
+.thm-message-list-bottom-toolbar {
+  padding: 10px 14px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.search-input-wrp {
+  background: #eaf1fb;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  padding: 0 14px;
+  min-height: 46px;
+  box-shadow: none;
+}
+
+.search-input-wrp:focus-within {
+  background: #ffffff;
+  border-color: #d9e3f0;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.18), 0 1px 3px 1px rgba(60, 64, 67, 0.08);
+}
+
+.inputSearch {
+  background: transparent !important;
+  font-size: 14px;
+}
+
+.second-toolbar .checkboxCheckAll,
+.second-toolbar .buttonMoreSearch {
+  background: transparent;
+}
+
+.btn,
+.btn-thin,
+.btn-transparent,
+.dropdown-toggle {
+  border-radius: 18px !important;
+}
+
+.btn:not(.buttonCompose):not(.btn-success),
+.btn-thin,
+.btn-transparent,
+.dropdown-toggle {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.btn:not(.buttonCompose):not(.btn-success):hover,
+.btn-thin:hover,
+.btn-transparent:hover,
+.dropdown-toggle:hover {
+  background: #f1f3f4;
+}
+
+#V-MailMessageList .buttonCompose.onCheckedHide {
+  display: none !important;
+}
+
+.messageListPlace {
+  padding: 0;
+}
+
+.messageListItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  border: none;
+  border-bottom: 1px solid #f1f3f4;
+  border-radius: 0;
+  background: #ffffff;
+  transition: background .16s ease, box-shadow .16s ease;
+}
+
+.messageListItem > .messageCheckbox {
+  flex: 0 0 18px;
+}
+
+.messageListItem > div:not(.messageCheckbox) {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 16px minmax(140px, 180px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.messageListItem:hover {
+  background: #f8f9fa !important;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.16);
+}
+
+.messageListItem.unseen {
+  background: #f8fbff;
+}
+
+.messageListItem.checked,
+.messageListItem.selected,
+.messageListItem.focused {
+  background: #e8f0fe !important;
+  box-shadow: none;
+}
+
+.flagParent,
+.senderParent,
+.subjectParent,
+.sizeParent,
+.messageListItem > div:not(.messageCheckbox) > time {
+  min-width: 0;
+}
+
+.flagParent {
+  grid-column: 1;
+  font-size: 13px;
+  color: #5f6368;
+}
+
+.senderParent {
+  grid-column: 2;
+  font-size: 14px;
+  font-weight: 600;
+  color: #202124;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subjectParent {
+  grid-column: 3;
+  font-size: 14px;
+  color: #3c4043;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.messageListItem > div:not(.messageCheckbox) > time {
+  grid-column: 4;
+  font-size: 12px;
+  color: #5f6368;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sizeParent,
+.threads-len,
+.attachmentParent {
+  display: none !important;
+}
+
+.b-message-view-backdrop,
+.b-message-view-desc,
+.b-message {
+  background: transparent;
+}
+
+.messageView .b-message-view-desc {
+  color: #5f6368;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.messageItemHeader {
+  border-bottom: 1px solid #edf2f7;
+}
+
+.accountPlace .dropdown-toggle,
+#top-system-dropdown-id {
+  background: #ffffff;
+  border: 1px solid #dbe3ed;
+  border-radius: 999px !important;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
+}

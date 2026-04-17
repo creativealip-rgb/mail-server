@@ -1,0 +1,25 @@
+# Example Stalwart outbound relay config for SMTP2GO
+#
+# Do not blindly replace your active config with this file.
+# Merge these blocks into the active Stalwart config.toml and then restart the mail server.
+#
+# SMTP2GO recommended SMTP settings commonly use:
+# host: mail.smtp2go.com
+# port: 587 (STARTTLS) or 2525
+# TLS implicit: false
+
+[queue.strategy]
+# Force outbound delivery through SMTP2GO instead of direct MX delivery.
+route = "'relay-out'"
+
+[queue.route."relay-out"]
+type = "relay"
+address = "mail.smtp2go.com"
+port = 587
+protocol = "smtp"
+auth.username = "YOUR_SMTP2GO_USERNAME"
+auth.secret = "YOUR_SMTP2GO_PASSWORD"
+
+[queue.route."relay-out".tls]
+implicit = false
+allow-invalid-certs = false

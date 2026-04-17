@@ -1,0 +1,74 @@
+services:
+  stalwart:
+    image: stalwartlabs/stalwart:latest
+    container_name: private-mail-stalwart
+    restart: unless-stopped
+    hostname: ${MAIL_HOSTNAME}
+    env_file:
+      - .env
+    ports:
+      - "25:25"      # SMTP
+      - "465:465"    # SMTPS
+      - "587:587"    # Submission
+      - "143:143"    # IMAP
+      - "993:993"    # IMAPS
+      - "8080:8080"  # Stalwart admin/http (lock down in prod)
+    volumes:
+      - ./stalwart/data:/opt/stalwart-mail
+      - ./stalwart/config/config.toml:/opt/stalwart/etc/config.toml:ro
+      - ./stalwart/certs:/opt/stalwart/etc/certs:ro
+    networks:
+      - private_mail
+
+  snappymail:
+    image: djmaze/snappymail:latest
+    container_name: private-mail-snappymail
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8889:8888" # direct local webmail access for VPS testing
+    volumes:
+      - ./snappymail/data:/var/lib/snappymail
+      - ./snappymail/themes:/snappymail/themes:ro
+    depends_on:
+      - stalwart
+    networks:
+      - private_mail
+
+  caddy:
+    image: caddy:2
+    container_name: private-mail-caddy
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8081:80"
+      - "8443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./brand:/srv/brand:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - snappymail
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.routers.private-mail.rule=Host(`mail.nggawe.web.id`)
+      - traefik.http.routers.private-mail.entrypoints=websecure
+      - traefik.http.routers.private-mail.tls.certresolver=letsencrypt
+      - traefik.http.services.private-mail.loadbalancer.server.port=80
+    networks:
+      - private_mail
+      - dokploy-network
+
+networks:
+  private_mail:
+    driver: bridge
+  dokploy-network:
+    external: true
+
+volumes:
+  caddy_data:
+  caddy_config:
